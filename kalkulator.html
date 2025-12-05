@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Kalkulator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #222, #444);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background: #333;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      width: 320px;
+    }
+
+    .display {
+      width: 100%;
+      height: 60px;
+      background: #111;
+      color: #0f0;
+      font-size: 1.8em;
+      text-align: right;
+      border: none;
+      border-radius: 10px;
+      padding-right: 10px;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    button {
+      height: 55px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background: #555;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #666;
+    }
+
+    .operator {
+      background: #0066cc;
+    }
+
+    .equal {
+      background: #00cc66;
+      grid-column: span 2;
+    }
+
+    .clear {
+      background: #cc3300;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" class="display" disabled />
+
+    <div class="buttons">
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('/')">÷</button>
+      <button onclick="calculateFunction('sqrt')">√</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('*')">×</button>
+      <button onclick="calculateFunction('pow')">x²</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendValue('-')">−</button>
+      <button onclick="calculateFunction('percent')">%</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+      <button class="equal" onclick="calculate()">=</button>
+
+      <button onclick="calculateFunction('sin')">sin</button>
+      <button onclick="calculateFunction('cos')">cos</button>
+      <button onclick="calculateFunction('tan')">tan</button>
+      <button onclick="calculateFunction('log')">log</button>
+      <button onclick="calculateFunction('pi')">π</button>
+
+      <button onclick="calculateFunction('e')">e</button>
+      <button onclick="backspace()">⌫</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendValue(value) {
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+    }
+
+    function backspace() {
+      display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = 'Error';
+      }
+    }
+
+    function calculateFunction(func) {
+      let val = parseFloat(display.value);
+      switch(func) {
+        case 'sqrt':
+          display.value = Math.sqrt(val);
+          break;
+        case 'pow':
+          display.value = Math.pow(val, 2);
+          break;
+        case 'percent':
+          display.value = val / 100;
+          break;
+        case 'sin':
+          display.value = Math.sin(val * Math.PI / 180);
+          break;
+        case 'cos':
+          display.value = Math.cos(val * Math.PI / 180);
+          break;
+        case 'tan':
+          display.value = Math.tan(val * Math.PI / 180);
+          break;
+        case 'log':
+          display.value = Math.log10(val);
+          break;
+        case 'pi':
+          display.value += Math.PI;
+          break;
+        case 'e':
+          display.value += Math.E;
+          break;
+      }
+    }
+  </script>
+</body>
+</html>
